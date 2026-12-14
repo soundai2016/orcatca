@@ -1,0 +1,54 @@
+number,audit_id,raw_class,full_seeds,split_flags,all_full_flags,visible_features
+1,Af82e40c4fa5216be,AB,0,0,10,"Impulse near 0.2 s, rising bands and a late burst with horizontal bands."
+2,A93a2fbb046b36af5,AB,3,30,24,"Impulse near 0.5 s, rising bands near 2 s and a burst at the right edge."
+3,Aed71bc6584bb488c,AB,2,22,22,"Impulse at 2.5 s, a short high band and several rising traces near the end."
+4,A237e08613c129a11,AB,1,10,21,Rising bands cross a more sharply curved trace. A burst follows near 4 s.
+5,A510bc76e93affc7e,AB,1,11,16,"Rising bands near 2 s, a weaker contour near 3.5 s and a late burst."
+6,Afacf4b5c78acf10d,AB,0,0,3,"Low, nearly level traces precede the rising group in the second half."
+11,A75bb8cb16a4e5fb3,AB,2,19,23,Regular pulses with two prominent vertical streaks near 2 s and a thin tone.
+13,Af41097c139594f9f,AB,0,3,14,A pulse train runs beneath a curved band near the middle of the window.
+14,A9fa19c99f067f92e,AB,0,0,4,Two low traces bend down at the start. A banded burst occurs near 2.7 s.
+15,A96b104d664c57394,AB,2,20,22,Pulses strongest early. Several nearly parallel bands emerge near the end.
+16,A807b8a19962da01a,AB,3,30,24,Low bands at the start overlap a pulse train that fades near the end.
+17,Ab85936c575b3edcb,AB,0,0,1,Regular pulses extend through most of the window and vary in height.
+18,A7e382120991b4715,AB,2,18,16,Regular pulses and several short horizontal bands below about 2.5 kHz.
+19,Ae51c03c3abb94e41,AB,0,2,9,Two strong vertical streaks about 1 s apart stand out above repeated pulses.
+21,A19e6f8e57cbbb249,AB,0,0,3,Nearly regular pulses weaken in the final second.
+24,Ad6ea667c771ae0c4,AB,0,0,3,A pulse train extends across the window with a faint curved band early on.
+25,A9d033b1012ace15e,AB,0,2,10,"A short, sharply bounded burst centered near 2.5 s has distinct bands."
+26,A46573d3d3a9ac2d5,AB,0,0,2,Banded burst near 1.8 s against diffuse continuous low-frequency energy.
+27,Acddfb2d2681cebc8,AB,0,0,2,Two short impulses about 1 s apart with low bands near the first.
+28,Ae210ad10e7b01d59,AB,0,3,13,Thin impulse near 1.6 s and faint rising bands in the second half.
+29,Afad0afa7d6687cae,AB,0,4,10,A burst near 1.3 s is followed by several sustained horizontal lines.
+30,A01e909ecc0a6c6f8,AB,0,0,11,A narrow impulse near 1.8 s precedes rising bands in the last 2 s.
+31,A32c9a027182a5cf0,AB,0,2,9,Two strong impulses near 2.4 and 3.4 s intersect horizontal bands.
+32,A6cc0d07cc4f9dd56,AB,0,0,11,Rising bands near the middle and a banded burst near the end.
+33,A2d956c12b491068c,AB,0,0,4,"An early impulse, a short band near 2 s and a faint rising group."
+34,A5fc9ec5332f34b2e,AB,1,8,17,Early rising bands and a prominent burst just before 4 s.
+35,Aef1067b6f6c26661,AB,1,10,13,A thin impulse near 1.5 s precedes weak rising traces around 3 s.
+36,A836ac21d1119133d,AB,1,9,20,An early impulse and rising bands are followed by a burst near 4.6 s.
+37,Ab674bd8094a03797,AB,0,2,3,An impulse just after 1 s and rising bands in the second half.
+38,A5d362f4e5cfffca1,AB,3,30,24,Curved low bands cross rising traces. A burst begins at the right edge.
+39,Ac4d72d00dec5fb03,AB,3,28,24,Gently falling bands flatten near 1 and 2 kHz. A short higher trace is visible.
+41,Aacf585b31a82ef76,AB,1,12,20,Regular vertical streaks extend to about 2 kHz with a curved trace late on.
+43,Adbe213f785935dea,AB,1,5,8,An impulse near 0.8 s precedes distinct rising bands and two lower tones.
+44,Adc27c70f8bd0ace1,AB,0,0,3,"A strong early impulse, rising bands and a late banded burst."
+45,A86ff1b6b476ecb9a,AB,0,0,1,Rising bands in the first half precede a banded burst after 3 s.
+47,A334a9bc1842cf223,AB,0,0,1,A group of rising traces ends near 3 s. Part of a burst is visible at the end.
+48,A3f8e80d5380d0839,AB,0,0,2,Two vertical streaks about 1 s apart intersect long horizontal bands.
+49,A6f2f3c1d93547d4f,AB,0,0,2,"An early impulse, curved rising traces and a burst at the right edge."
+55,Afc368cc4fd982af3,HW,2,24,23,Short curved traces below 3 kHz near 0.8 and 2.2 s. A thin line persists above.
+59,A68974616686aec90,HW,2,13,14,A weak short band near 1 kHz appears around 2.5 s under a steady line.
+65,A3974c679657295f9,HW,0,0,11,Brief vertical traces and a compact patch of energy near 2.5 s.
+66,A97b69eeebdd88639,HW,0,0,7,Several short low bands and intermittent vertical traces around the middle.
+67,Ae85804181a8492c6,HW,1,8,7,"Weak, diffuse bands below 2.5 kHz with a persistent higher line."
+81,Ac201b68259113ca3,HW,0,0,4,Two sets of short parallel bands are followed by low pulses.
+82,A420a2e6617a3acf8,HW,0,7,18,Low repeated pulses under several short bands near 2.5 s.
+101,Ac4cee5bb8ea43856,HW,1,10,10,Two stacks of curved bands appear near 1.5 and 2.8 s with vertical streaks.
+102,A844fd8e83454374e,HW,0,0,3,Two descending sets of bands overlap intermittent vertical streaks.
+118,A048a63bda15d90bf,HW,0,0,2,Parallel bands near 2 s overlap a series of narrow vertical streaks.
+131,A8e4b9cf233352d74,HW,0,0,1,Two sets of bands bend downward with vertical streaks between and above.
+132,A01cc689241f9a488,HW,0,1,5,Descending bands in the first half and a weaker group near 3 s.
+133,Ada1872010444a9f7,HW,3,25,21,"Stacked bands, a short impulse near 3.2 s and rising traces at the right edge."
+135,A129077ec073c5872,HW,0,0,1,Short curved contours near 2.7 s followed by several strong vertical streaks.
+143,Ad769dc86b725ff07,HW,0,0,5,Two low curved patches around the middle beneath a continuous line.

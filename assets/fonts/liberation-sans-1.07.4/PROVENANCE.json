@@ -1,0 +1,60 @@
+{
+  "family": "Liberation Sans",
+  "font_version": "1.07.4",
+  "distribution_package": "fonts-liberation 1:1.07.4-11",
+  "binary_url": "https://deb.debian.org/debian/pool/main/f/fonts-liberation/fonts-liberation_1.07.4-11_all.deb",
+  "binary_sha256": "efd381517f958b01969343634ffcbdd60056be7779af84c6f53a005090430204",
+  "upstream_repository": "https://github.com/liberationfonts/liberation-1.7-fonts",
+  "upstream_binary_url_attempted": "https://releases.pagure.org/liberation-fonts/liberation-fonts-ttf-1.07.4.tar.gz",
+  "upstream_binary_url_result": "HTTP 404 on 2026-12-14",
+  "source_base_url": "https://deb.debian.org/debian/pool/main/f/fonts-liberation/",
+  "source_sha256": {
+    "fonts-liberation_1.07.4.orig.tar.gz": "ad98b7498dc2992f7f0868f79b65ce4a720a3acdb63ab3f1f1cb6881117a5406",
+    "fonts-liberation_1.07.4-11.debian.tar.xz": "45ea32aab7eed82061493edbf5ef621d6fd7f074cb79ae45206014913ca5f313",
+    "fonts-liberation_1.07.4-11.dsc": "c9cb6abc8b8ab1887d78f5fc1aef1fc06a220efbfa3424ca7e8bc379242654ba"
+  },
+  "source_checksums_match_dsc": true,
+  "dsc_pgp_signature_independently_verified": false,
+  "license": "GPL version 2 with Liberation font embedding exception; see COPYING and License.txt",
+  "distribution_changes": [
+    "0001-Resolved-1009650-Resolved-issue-with-Liberation-Sans.patch",
+    "0002-resolved-1094779.patch",
+    "0003-Resolved-https-bugzilla.redhat.com-show_bug.cgi-id-1.patch",
+    "unset_OS2_UseTypoMetrics.patch"
+  ],
+  "notes": "Official Debian build, not claimed byte-identical to the unavailable original upstream binary release. Source archive and Debian source changes are included for exact provenance. No local glyph modifications were made.",
+  "fonts": {
+    "LiberationSans-Regular.ttf": {
+      "bytes": 139512,
+      "sha256": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f",
+      "family": "Liberation Sans",
+      "style": "Regular",
+      "version": "Version 1.07.4",
+      "head_font_revision": 1.0699920654296875
+    },
+    "LiberationSans-Bold.ttf": {
+      "bytes": 137052,
+      "sha256": "361c61b82d575c5c35fd9157fda8b0194bcfcd0d88ea8521a4fb5dd53d33dddc",
+      "family": "Liberation Sans",
+      "style": "Bold",
+      "version": "Version 1.07.4",
+      "head_font_revision": 1.0699920654296875
+    },
+    "LiberationSans-Italic.ttf": {
+      "bytes": 162036,
+      "sha256": "832b4406dbef23628800d3aaad21048534ac84d7e3ad955be83b8172ed8ef512",
+      "family": "Liberation Sans",
+      "style": "Italic",
+      "version": "Version 1.07.4",
+      "head_font_revision": 1.0699920654296875
+    },
+    "LiberationSans-BoldItalic.ttf": {
+      "bytes": 135124,
+      "sha256": "a224075ac17495ad0a3af3bc0a419ac0704a8b3fd1095456201fb9b095fc281d",
+      "family": "Liberation Sans",
+      "style": "Bold Italic",
+      "version": "Version 1.07.4",
+      "head_font_revision": 1.0699920654296875
+    }
+  }
+}

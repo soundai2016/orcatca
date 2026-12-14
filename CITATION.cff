@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite this version and the original recording archive when using these results."
+title: "OrcaTCA"
+type: software
+version: "2.5.0"
+authors:
+  - family-names: Chen
+    given-names: Xiaoliang
+  - family-names: Chang
+    given-names: Le
+abstract: "Killer whale detection across recording collections. Includes a paired comparison of detections by window and site-day."
+keywords:
+  - bioacoustics
+  - killer whale
+  - passive acoustic monitoring
+  - detection

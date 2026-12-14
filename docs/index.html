@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrcaTCA · Acoustic comparisons</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<header><div class="wrap brand">
+<div class="logo"><svg viewBox="0 0 43 29" aria-hidden="true"><path d="M2 13v4m6-9v13m6-18v23m6-16v10m6-14v17m6-11v6m6-9v12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"/></svg>OrcaTCA</div>
+<span class="spacer"></span><a href="https://doi.org/10.25921/15ey-mh50" target="_blank" rel="noopener">DCLDE archive</a>
+</div></header>
+<main class="wrap">
+<div class="heading"><div><h1>Listen to paired windows</h1>
+<p class="intro">Choose two clips or start with a preset. Switch between A and B at the same time point.</p></div>
+<span class="stats">24 clips &nbsp; / &nbsp; 5 s &nbsp; / &nbsp; 16 kHz</span></div>
+<nav aria-label="Preset pairs" id="presets"></nav>
+<div class="cards" id="cards"></div>
+<template id="card">
+<article>
+<div class="case"><span class="identifier"></span><span class="picker"><span class="chosen" aria-hidden="true"></span><select aria-label="Choose clip"></select></span><a class="save" title="Download WAV">WAV ↓</a></div>
+<div class="meta"></div>
+<div class="population" hidden></div>
+<div class="chart">
+<div class="hz" aria-hidden="true"><span>7.5</span><span>5</span><span>2.5</span><span>0</span></div>
+<div class="plot"><img alt=""><i class="marker"></i><input step=".001" min="0" max="5" type="range" value="0" aria-label="Seek by seconds"></div>
+<div class="unit">kHz</div>
+<div class="time" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5 s</span></div>
+</div>
+<div class="player"><button type="button" class="play"></button><span class="position">0.00 s</span>
+<span class="spacer"></span><span class="level"></span></div>
+<audio preload="auto"></audio>
+<dl><div><dt>Full flags</dt><dd class="full"></dd></div><div><dt>Split flags</dt><dd class="split"></dd></div></dl>
+</article>
+</template>
+<section class="controls" aria-label="Playback settings">
+<button type="button" id="reset">↺ &nbsp; Start over</button>
+<label>Speed <span class="picker speed"><span class="chosen" aria-hidden="true">1×</span><select id="speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></span></label>
+<span class="spacer"></span>
+<span class="scale">Digital log power &nbsp; −119 <i></i> −50 dB re FS</span>
+</section>
+<p id="notice" role="status"></p>
+<section class="guide">
+<div><h2>Listen</h2><p>Click either spectrum to seek. Press <kbd>A</kbd> or <kbd>B</kbd> to play or pause. Start at low volume. Playback is peak-scaled per clip.</p></div>
+<div><h2>Compare</h2><p>Both plots use the same digital scale before playback adjustment. L<sub>10</sub> is the tenth percentile of in-band frame levels in dB re FS.</p></div>
+<div><h2>Interpret</h2><p>Labels follow the archive. Counts show how often a clip crossed the 1% threshold across three fits or 30 split comparisons. A dash means the count is unavailable.</p></div>
+</section>
+<details><summary>Clip selection and signal processing</summary>
+<p>The set combines 12 reference clips and 12 clips selected by a fixed hash ordering of all 201 window identifiers. Only Scripps non-target windows have flag counts.</p>
+<p>16 kHz mono · 512-sample periodic Hann window · 160-sample hop · 497 frames · 0–7.5 kHz. Signals were low-pass filtered for rate conversion. Playback uses 16-bit PCM at half peak scale.</p>
+</details>
+</main>
+<footer class="wrap">Scripps Institution of Oceanography &nbsp;·&nbsp; Fisheries and Oceans Canada &nbsp;·&nbsp; NOAA NCEI &nbsp; / &nbsp; <a href="https://doi.org/10.25921/15ey-mh50">10.25921/15ey-mh50</a></footer>
+<noscript>Enable JavaScript to compare clips.</noscript>
+<script src="records.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

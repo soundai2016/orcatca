@@ -1,0 +1,11 @@
+* -text
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.csv -text
+*.gz binary
+*.npz binary
+*.npy binary
+*.wav binary
+*.pdf binary
+*.png binary

@@ -1,0 +1,2 @@
+fold,seed,id,raw_class,setting,threshold,exported,rerun
+fold02,17,6a1bef81c24a692b69a76db5,HW,split_8,0.9789491891860963,0.97902095317840576,0.97892922163009644
