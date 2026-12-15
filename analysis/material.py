@@ -37,14 +37,15 @@ LEGACY_OUTPUTS = (
     "threshold_transfer_summary.svg", "full_calibration_summary.csv",
     "split_calibration_summary.csv", "site_day_summary.csv",
     "Fig1.pdf", "Fig2.pdf", "Fig3.pdf", "Fig4.pdf", "Level_comparison.pdf",
+    "fig1.pdf", "fig2.pdf", "fig3.pdf", "fig4.pdf",
 )
 FIGURE_SOURCES = {
-    "fig1.pdf": {
+    "Figure1.pdf": {
         "function": "panels.figure1",
         "description": "Within-label excess flag rates and mixture decomposition",
         "sources": ["data/split_comparisons.csv"],
     },
-    "fig2.pdf": {
+    "Figure2.pdf": {
         "function": "panels.figure2",
         "description": "Site rates, population recall, quieter-frame power and detection units",
         "sources": [
@@ -53,12 +54,12 @@ FIGURE_SOURCES = {
             "data/day_summary.csv", "data/srkw_rule_pairs.csv",
         ],
     },
-    "fig3.pdf": {
+    "Figure3.pdf": {
         "function": "panels.figure3",
         "description": "Measured example spectrograms and frame-power curves",
         "sources": [f"measured/{n:03d}.npy" for n in (16, 17, 132, 133, 159, 173, 184, 191, 194)],
     },
-    "fig4.pdf": {
+    "Figure4.pdf": {
         "function": "panels.figure4",
         "description": "Repeated sweeps, mean spectra and within-recording level differences",
         "sources": [
@@ -160,7 +161,7 @@ def build(stage, working):
     from comparisons import run as control
     from contrasts import summarize as check_contrasts
     from field_checks import summarize_field
-    from panels import figure1, figure2, figure3, figure4
+    from panels import FIGURE_STYLE, figure1, figure2, figure3, figure4
     from paper_tables import generate_paper_tables
     from report import run as summarize_tables
     from site_days import run as site_days
@@ -185,7 +186,7 @@ def build(stage, working):
     if missing:
         raise ValueError(f"Paper table exports are missing: {', '.join(missing)}")
 
-    # These functions are exactly the published plotting implementation.
+    # Render the frozen numerical inputs with the declared presentation style.
     figure1(data, stage)
     figure2(data, stage)
     figure3(measured, stage)
@@ -197,7 +198,7 @@ def build(stage, working):
         with original.open("rb") as stream:
             if stream.read(5) != b"%PDF-":
                 raise ValueError(f"Figure {number} is not a PDF")
-        original.rename(stage / f"fig{number}.pdf")
+        original.rename(stage / f"Figure{number}.pdf")
 
     table_index = export_data_json(data, stage)
     for path in sorted(tables.glob("*.json")):
@@ -231,6 +232,7 @@ def build(stage, working):
             name: version(name) for name in ("numpy", "pandas", "scipy", "matplotlib")
         }},
         "fonts": fonts,
+        "figure_style": FIGURE_STYLE,
         "checks": {
             "paper_inputs_match": True,
             "derived_tables": comparison,
@@ -339,7 +341,7 @@ def main(argv=None):
                 paper_check = build(stage, temp / "inputs")
                 publish(stage, output)
         print(f"Material: {output}")
-        print("Figures: fig1.pdf, fig2.pdf, fig3.pdf, fig4.pdf")
+        print("Figures: Figure1.pdf, Figure2.pdf, Figure3.pdf, Figure4.pdf")
         print("Tables: tables.json, table_rows/*.json, data_json/*.json")
         print(
             f"Paper tables: {paper_check['table_count']}; "

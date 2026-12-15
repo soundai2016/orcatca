@@ -20,23 +20,39 @@ grid = "#dae4e9"
 light = "#e5eef4"
 warm = "#f9e8dc"
 width = 6.56
+HEIGHT_SCALE = 0.90 * 0.95
+TEXT_SIZE = 8.5
+TITLE_SIZE = 9.0
+HEADER_OFFSET_PT = 6.0
+PANEL_LEFT = (0.005, 0.505)
+FIGURE_STYLE = {
+    "revision": "material-layout/3",
+    "width_inches": width,
+    "height_scale": HEIGHT_SCALE,
+    "text_size_pt": TEXT_SIZE,
+    "title_size_pt": TITLE_SIZE,
+    "panel_header_offset_pt": HEADER_OFFSET_PT,
+    "panel_header_alignment": "left/center; shared baseline within each row",
+    "panel_dividers": False,
+}
 folds = ["fold00", "fold02", "fold01"]
 names = ["Scripps", "JASCO–ONC", "DFO"]
 mpl.rcParams.update(
     {
         "font.family": "sans-serif",
         "font.sans-serif": ["Liberation Sans", "Arial", "DejaVu Sans"],
-        "font.size": 8.7,
-        "axes.titlesize": 9.8,
-        "axes.labelsize": 8.8,
+        "font.size": TEXT_SIZE,
+        "axes.titlesize": TITLE_SIZE,
+        "axes.labelsize": TEXT_SIZE,
+        "legend.fontsize": TEXT_SIZE,
         "axes.labelcolor": ink,
         "text.color": ink,
         "axes.spines.top": False,
         "axes.spines.right": False,
         "axes.edgecolor": gray,
         "axes.linewidth": 0.58,
-        "xtick.labelsize": 8.35,
-        "ytick.labelsize": 8.35,
+        "xtick.labelsize": TEXT_SIZE,
+        "ytick.labelsize": TEXT_SIZE,
         "xtick.major.size": 2.5,
         "ytick.major.size": 2.5,
         "xtick.color": ink,
@@ -46,18 +62,27 @@ mpl.rcParams.update(
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
         "savefig.facecolor": "white",
+        "savefig.bbox": None,
         "axes.axisbelow": True,
     }
 )
 
 
-def label(fig, x, y, key, word):
-    fig.text(x, y, "(" + key + ")", weight="bold", size=10.3, va="center")
-    fig.text(x + 0.044, y, word, size=9.9, weight="bold", va="center")
+def paper_figure(height):
+    """Reduce page height, keeping width, point sizes and glyph proportions."""
+    return plt.figure(figsize=(width, height * HEIGHT_SCALE))
 
 
-def divider(fig, y):
-    fig.add_artist(Line2D([0.004, 0.996], [y, y], transform=fig.transFigure, color=rule, lw=0.6))
+def header_y(fig, axes_top):
+    """Place compact-panel headers a fixed number of points above the axes."""
+    return axes_top + HEADER_OFFSET_PT / (72 * fig.get_figheight())
+
+
+def label(fig, x, y, key, word=""):
+    fig.text(
+        x, y, f"({key})  {word}".rstrip(),
+        weight="bold", fontsize=TITLE_SIZE, ha="left", va="center",
+    )
 
 
 def symbol(m, c, hollow=False, ls="none", lw=1.0, sz=4.6):
@@ -75,7 +100,7 @@ def symbol(m, c, hollow=False, ls="none", lw=1.0, sz=4.6):
     )
 
 
-def legend(fig, xy, items, labels, ncol=3, handle=1.25, pad=1.0, sz=8.45):
+def legend(fig, xy, items, labels, ncol=3, handle=1.25, pad=1.0):
     fig.legend(
         items,
         labels,
@@ -89,7 +114,7 @@ def legend(fig, xy, items, labels, ncol=3, handle=1.25, pad=1.0, sz=8.45):
         columnspacing=pad,
         borderaxespad=0,
         borderpad=0,
-        fontsize=sz,
+        fontsize=TEXT_SIZE,
     )
 
 
@@ -132,10 +157,10 @@ def spread(x, gap, step, levels):
 
 def figure1(src, dest):
     p = read(src / "split_comparisons.csv")
-    fig = plt.figure(figsize=(width, 4.23))
-    label(fig, 0.005, 0.957, "a", "Scripps")
-    label(fig, 0.566, 0.957, "b", "JASCO–ONC")
-    fig.text(0.005, 0.891, "Excess flag rate (percentage points)", va="center", size=8.8)
+    fig = paper_figure(4.23)
+    label(fig, PANEL_LEFT[0], 0.957, "a", "Scripps")
+    label(fig, PANEL_LEFT[1], 0.957, "b", "JASCO–ONC")
+    fig.text(0.005, 0.891, "Excess flag rate (percentage points)", va="center", size=TEXT_SIZE)
     legend(
         fig,
         (0.755, 0.891),
@@ -187,13 +212,12 @@ def figure1(src, dest):
                 f"{v.mean():.2f}",
                 ha="left",
                 va="center",
-                size=8.6,
+                size=TEXT_SIZE,
                 weight="bold" if k == 0 else "normal",
                 transform=ax.get_yaxis_transform(),
             )
-    divider(fig, 0.478)
-    label(fig, 0.005, 0.432, "c", "Scripps")
-    label(fig, 0.566, 0.432, "d", "JASCO–ONC")
+    label(fig, PANEL_LEFT[0], 0.432, "c", "Scripps")
+    label(fig, PANEL_LEFT[1], 0.432, "d", "JASCO–ONC")
     legend(
         fig,
         (0.510, 0.359),
@@ -232,7 +256,7 @@ def figure1(src, dest):
                 ("+" if k in [1, 2] else "") + f"{height:.2f}",
                 ha="center",
                 va="bottom",
-                fontsize=8.75,
+                fontsize=TEXT_SIZE,
                 weight="bold",
                 zorder=7,
             )
@@ -249,9 +273,9 @@ def figure2(src, dest):
     whole = binary_rows(read(src / "full_counts.csv"))
     pops = binary_rows(read(src / "population_counts.csv"))
     win = read(src / "acoustic_windows.csv")
-    fig = plt.figure(figsize=(width, 4.52))
-    label(fig, 0.003, 0.962, "a", "Non-target windows flagged (%)")
-    label(fig, 0.504, 0.962, "b", "Change in recall (percentage points)")
+    fig = paper_figure(4.52)
+    label(fig, PANEL_LEFT[0], 0.962, "a", "Non-target windows flagged (%)")
+    label(fig, PANEL_LEFT[1], 0.962, "b", "Change in recall (percentage points)")
     legend(
         fig,
         (0.245, 0.895),
@@ -260,7 +284,6 @@ def figure2(src, dest):
         2,
         handle=0.84,
         pad=1.28,
-        sz=8.3,
     )
     locs = [
         "Cape Elizabeth",
@@ -276,7 +299,7 @@ def figure2(src, dest):
     ax.set(
         xlim=(0, 25), ylim=(-0.53, 6.93), xticks=[0, 5, 10, 15, 20, 25], yticks=y, yticklabels=locs
     )
-    ax.tick_params(axis="y", length=0, pad=4.1, labelsize=8.23)
+    ax.tick_params(axis="y", length=0, pad=4.1)
     ax.grid(axis="x", lw=0.52, color=grid)
     ax.axhline(4.7, color=rule, ls=(0, (2.3, 1.7)), lw=0.75, xmin=-0.45, xmax=1, clip_on=False)
     for site, h in zip(locs, y):
@@ -305,7 +328,7 @@ def figure2(src, dest):
                 textcoords="offset points",
                 ha="right" if high else "left",
                 va="center",
-                size=8.05,
+                size=TEXT_SIZE,
                 color=color,
                 weight="bold",
                 zorder=6,
@@ -325,7 +348,7 @@ def figure2(src, dest):
             names[j],
             transform=ax.get_yaxis_transform(),
             va="center",
-            size=8.5,
+            size=TEXT_SIZE,
             weight="bold",
             color=blue,
         )
@@ -360,7 +383,7 @@ def figure2(src, dest):
                 transform=ax.get_yaxis_transform(),
                 ha="right",
                 va="center",
-                size=8.23,
+                size=TEXT_SIZE,
             )
             ax.text(
                 1.275,
@@ -370,11 +393,10 @@ def figure2(src, dest):
                 ha="right",
                 va="center",
                 weight="bold" if eco == "SRKW" else "normal",
-                size=8.35,
+                size=TEXT_SIZE,
             )
-    divider(fig, 0.510)
-    label(fig, 0.003, 0.468, "c", "Level of quieter frames")
-    label(fig, 0.516, 0.468, "d", "Scripps detections by unit")
+    label(fig, PANEL_LEFT[0], 0.468, "c", "Level of quieter frames")
+    label(fig, PANEL_LEFT[1], 0.468, "d", "Scripps detections by unit")
     legend(
         fig,
         (0.243, 0.41),
@@ -387,7 +409,6 @@ def figure2(src, dest):
         3,
         handle=0.73,
         pad=0.94,
-        sz=8.1,
     )
     ax = fig.add_axes([0.107, 0.128, 0.368, 0.228])
     ax.set(
@@ -397,7 +418,7 @@ def figure2(src, dest):
         yticks=[2.56, 1.72, 0.27, -0.57],
     )
     ax.set_yticklabels(["AB (52)", "Cal. (12)", "HW (100)", "Cal. (12)"])
-    ax.tick_params(axis="y", length=0, pad=2.6, labelsize=8.1)
+    ax.tick_params(axis="y", length=0, pad=2.6)
     ax.spines["left"].set_visible(False)
     ax.axhline(1.31, lw=0.5, color=rule)
     ax.grid(axis="x", color=grid, lw=0.53)
@@ -462,12 +483,11 @@ def figure2(src, dest):
         2,
         pad=1.5,
         handle=0.8,
-        sz=8.2,
     )
     ax = fig.add_axes([0.717, 0.120, 0.264, 0.256])
     ax.set(xlim=(0, 100), ylim=(-0.48, 3.48), xticks=[0, 25, 50, 75, 100], yticks=[3, 2, 1, 0])
     ax.set_yticklabels(["KW windows", "SRKW windows", "KW site-days", "SRKW site-days"])
-    ax.tick_params(axis="y", length=0, pad=4.2, labelsize=8.05)
+    ax.tick_params(axis="y", length=0, pad=4.2)
     ax.spines["left"].set_visible(False)
     ax.grid(axis="x", color=grid, lw=0.48)
     ax.set_xlabel("Detected (%)", labelpad=2.6)
@@ -482,7 +502,7 @@ def figure2(src, dest):
                 ("100" if pct == 100 else f"{pct:.1f}"),
                 ha="right",
                 va="center",
-                fontsize=7.55,
+                fontsize=TEXT_SIZE,
                 weight="bold",
                 color="white" if j == 0 else ink,
             )
@@ -556,12 +576,12 @@ def colorbar(fig, x, y, w, h):
         orientation="horizontal",
         ticks=[-110, -90, -70, -50],
     )
-    bar.ax.tick_params(labelsize=8.50, length=2.4, pad=1.2)
+    bar.ax.tick_params(labelsize=TEXT_SIZE, length=2.4, pad=1.2)
     bar.outline.set_visible(False)
 
 
 def figure3(cache, dest):
-    fig = plt.figure(figsize=(width, 4.57))
+    fig = paper_figure(4.57)
     data = [
         [(16, "3/3"), (133, "3/3"), (194, "")],
         [(17, "0/3"), (132, "0/3"), (191, "")],
@@ -571,43 +591,36 @@ def figure3(cache, dest):
         zip(["Background", "Humpback whale", "Southern Resident"], [orange, green, blue])
     ):
         x = 0.093 + j * 0.306
-        fig.text(x, 0.968, title, fontsize=10.25, weight="bold", color=color, va="center")
+        fig.text(x, 0.968, title, fontsize=TITLE_SIZE, weight="bold", color=color, va="center")
         for i, items in enumerate(data):
             n, hit = items[j]
             y = 0.762 - i * 0.206
             ax = fig.add_axes([x, y, 0.286, 0.145])
             plot_spec(ax, cache, n, i == 2, j == 0)
-            fig.text(
-                x,
-                y + 0.166,
-                "("
-                + chr(97 + i * 3 + j)
-                + ")  "
-                + ("Scripps" if i < 2 else "DFO")
-                + "   W%03d" % n,
-                fontsize=8.5,
-                va="center",
-                weight="bold",
+            heading = header_y(fig, y + 0.145)
+            label(
+                fig, x, heading, chr(97 + i * 3 + j),
+                ("Scripps" if i < 2 else "DFO") + f"   W{n:03d}",
             )
             if hit:
                 fig.text(
                     x + 0.286,
-                    y + 0.166,
+                    heading,
                     hit,
-                    fontsize=8.7,
+                    fontsize=TEXT_SIZE,
                     va="center",
                     ha="right",
                     color=orange if i == 0 else blue,
                     weight="bold",
                 )
-    fig.text(0.012, 0.622, "Frequency (kHz)", va="center", rotation=90, fontsize=8.85)
-    fig.text(0.24, 0.279, "Time in window (s)", ha="center", va="center", size=8.65)
-    fig.text(0.578, 0.284, "Log power (dB re FS)", ha="right", size=8.6, va="center")
+    fig.text(0.012, 0.622, "Frequency (kHz)", va="center", rotation=90, fontsize=TEXT_SIZE)
+    fig.text(0.24, 0.279, "Time in window (s)", ha="center", va="center", size=TEXT_SIZE)
+    fig.text(0.578, 0.284, "Log power (dB re FS)", ha="right", size=TEXT_SIZE, va="center")
     colorbar(fig, 0.60, 0.277, 0.374, 0.0185)
-    divider(fig, 0.224)
     for j, (n, m) in enumerate([(16, 17), (133, 132)]):
         x = 0.094 + j * 0.493
-        ax = fig.add_axes([x, 0.072, 0.391, 0.110])
+        # Reserve room for fixed-size ticks and the shared x-axis label.
+        ax = fig.add_axes([x, 0.096, 0.391, 0.086])
         ax.set_ylim([-85, -36] if j == 0 else [-84, -52])
         ax.set_yticks([-80, -60, -40] if j == 0 else [-80, -70, -60])
         if j == 0:
@@ -619,24 +632,18 @@ def figure3(cache, dest):
             ax.plot(0.016 + np.arange(497) * 0.01, level, c=col, lw=0.74)
         ax.set_xlim(0, 5)
         ax.set_xticks(np.arange(6))
-        fig.text(
-            x - 0.082,
-            0.202,
-            "(" + ("j" if j == 0 else "k") + ")",
-            weight="bold",
-            va="center",
-            size=9.35,
-        )
+        heading = header_y(fig, 0.096 + 0.086)
+        label(fig, PANEL_LEFT[j], heading, "j" if j == 0 else "k")
         legend(
             fig,
-            (x + 0.195, 0.202),
+            (x + 0.195, heading),
             [Line2D([], [], color=orange, lw=1.25), Line2D([], [], color=blue, lw=1.25)],
             [f"W{n:03d}  flagged", f"W{m:03d}  unflagged"],
             2,
             handle=1.6,
             pad=1.05,
         )
-    fig.text(0.533, 0.006, "Time in window (s)", va="bottom", ha="center", size=8.65)
+    fig.text(0.533, 0.006, "Time in window (s)", va="bottom", ha="center", size=TEXT_SIZE)
     store(
         fig,
         dest / "Fig3.pdf",
@@ -648,25 +655,22 @@ def figure4(src, cache, dest):
     from matplotlib.patches import Rectangle
 
     win = read(src / "acoustic_windows.csv").set_index("number")
-    f = plt.figure(figsize=(width, 3.13))
+    f = paper_figure(3.13)
     for j, n in enumerate([1, 2, 155]):
         x = 0.081 + j * 0.309
-        f.text(
-            x,
-            0.948,
-            ["(a)  Scripps   W001", "(b)  Scripps   W002", "(c)  DFO   W155"][j],
-            va="center",
-            size=9.2,
-            weight="bold",
+        heading = header_y(f, 0.619 + 0.259)
+        label(
+            f, x, heading, chr(97 + j),
+            ("Scripps" if j < 2 else "DFO") + f"   W{n:03d}",
         )
         if j < 2:
             f.text(
                 x + 0.284,
-                0.948,
+                heading,
                 f"{int(win.loc[n, 'full_seeds'])}/3",
                 ha="right",
                 va="center",
-                size=8.7,
+                size=TEXT_SIZE,
                 weight="bold",
                 color=[blue, orange][j],
             )
@@ -685,12 +689,11 @@ def figure4(src, cache, dest):
                     lw=1.05,
                 )
             )
-    f.text(0.217, 0.494, "Time in window (s)", ha="center", va="center", size=8.65)
-    f.text(0.596, 0.512, "Log power (dB re FS)", ha="right", size=8.6, va="center")
+    f.text(0.217, 0.494, "Time in window (s)", ha="center", va="center", size=TEXT_SIZE)
+    f.text(0.596, 0.512, "Log power (dB re FS)", ha="right", size=TEXT_SIZE, va="center")
     colorbar(f, 0.614, 0.504, 0.354, 0.026)
-    divider(f, 0.436)
-    label(f, 0.003, 0.381, "d", "Mean spectra")
-    label(f, 0.537, 0.381, "e", "Same-file pairs")
+    label(f, PANEL_LEFT[0], 0.381, "d", "Mean spectra")
+    label(f, PANEL_LEFT[1], 0.381, "e", "Same-file pairs")
     a = f.add_axes([0.101, 0.147, 0.371, 0.175])
     a.set(xlim=(0.15, 7.5), ylim=(-118, -53), xticks=[1, 2, 3, 4, 5, 6, 7], yticks=[-110, -90, -70])
     a.set_xlabel("Frequency (kHz)", labelpad=1.8)
@@ -700,7 +703,7 @@ def figure4(src, cache, dest):
         p = 10 ** (spec(cache, n).astype(float)[7:241] / 10)
         a.plot(np.arange(7, 241) / 32, 10 * np.log10(p.mean(1)), c=col, lw=0.85, ls=ls)
     for n, col, x in [(1, blue, 0.244), (2, orange, 0.324), (155, green, 0.404)]:
-        f.text(x, 0.381, "W%03d" % n, c=col, va="center", size=8.35, weight="bold")
+        f.text(x, 0.381, "W%03d" % n, c=col, va="center", size=TEXT_SIZE, weight="bold")
     z = read(src / "within_recording_pairs.csv").dropna(subset=["nearest"])
     a = f.add_axes([0.622, 0.147, 0.354, 0.175])
     a.set(
@@ -739,6 +742,5 @@ def figure4(src, cache, dest):
         2,
         handle=0.64,
         pad=1.1,
-        sz=8.2,
     )
     store(f, dest / "Fig4.pdf", "Repeated sweeps and within-recording level differences")

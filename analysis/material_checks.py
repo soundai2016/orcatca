@@ -19,7 +19,8 @@ PAPER_INPUT_SHA256 = {
     "analysis/comparisons.py": "5164c2b335bce2a978c3a1465e571ff9fb1d9ba5aa7ab19fbba90596ac7f955d",
     "analysis/contrasts.py": "238a05ac08f3913f3d78afe3da924d55592a826d45ec8cb7c7ae2af90f4cce06",
     "analysis/pair_audit.py": "91d4ef74384f1d3caca97f22583c8027eaa2ce3788400a9219cc961c8e11704f",
-    "analysis/panels.py": "98fda0ea3ee37e32f443c1d90feac5e4de11aa804b94148aaadde2363738c8ae",
+    # Presentation revision only; frozen data and numerical-code hashes stay unchanged.
+    "analysis/panels.py": "be2bd91ee97be0b7ffde43bda41c1f7823b263ca7d28ca3a1b8c34e70b6e21a1",
     "analysis/report.py": "e0c26e23bc11856578030a0c3a2d5fbd6ea0e46474b9859fd4277837e73df7e5",
     "data/JVO_intervals.csv": "9171de33681471142a8703045c99253870ee1c9199c1408ae70ede1f492f2489",
     "data/Scripps_all_decisions.csv": "d232e9ab6e5b54be632588a73552a33ed346d4fadae331cc837de092d87a9fb7",
